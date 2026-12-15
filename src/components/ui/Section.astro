@@ -1,9 +1,9 @@
 ---
-/** A page section with a consistent heading block, spacing, and reveal animation. */
+/** A page section with a consistent heading block and spacing. Content is there on arrival: no scroll reveal. */
 
 interface Props {
   id: string;
-  /** Small mono label above the heading, e.g. "01 — About". */
+  /** Small label above the heading. Use only where it adds information. */
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -34,10 +34,10 @@ const headingId = `${id}-heading`;
   ]}
 >
   <div class="container-page">
-    <header class="mb-12 max-w-2xl sm:mb-16" data-reveal>
+    <header class="section-head mb-10 max-w-2xl sm:mb-14">
       {
         eyebrow && (
-          <p class="mb-3 font-mono text-sm text-[var(--accent)] uppercase">
+          <p class="mb-3 text-sm font-semibold text-[var(--accent)]">
             {eyebrow}
           </p>
         )

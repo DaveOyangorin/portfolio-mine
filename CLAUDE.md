@@ -36,7 +36,10 @@ write private report artifacts, never portfolio source files or deployments.
 
 **Exception, Nov 2026 redesign:** Dave explicitly approved overriding this policy for
 one redesign (new hero, about, and contact copy; a Proof strip; case-study sections;
-grouped skills). The policy above applies again to all later work. The audit
+grouped skills). **Second exception, Dec 2026:** Dave approved a second redesign
+(left-aligned hero with a live client capture, project index, worked-problem section,
+weighted services, margin-dated experience, no eyebrow or numbered labels) and the
+baseline regeneration that followed it. The policy above applies again to all later work. The audit
 baseline is regenerated only with Dave's explicit approval.
 
 Run `npm run check`, `npm test`, `npm run build`, and `npm run seo:audit` after SEO

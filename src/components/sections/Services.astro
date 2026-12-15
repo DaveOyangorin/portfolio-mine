@@ -1,81 +1,64 @@
 ---
-/** Services grid. Content is derived — see the note at the top of data/services.ts. */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import { services } from '../../data/services';
-import Section from '../ui/Section.astro';
-import Icon from '../icons/Icon.astro';
-import type { IconName } from '../icons/Icon.astro';
-
 /**
- * Service artwork, resolved from src/assets/services/ at build time.
+ * Services, weighted rather than equal. Content is derived — see the note at the
+ * top of data/services.ts.
  *
- * A glob rather than static imports in data/services.ts: the folder may be
- * empty, and a `image` key naming a file that is not there yet must not break
- * the build. Missing artwork degrades to the icon badge the cards shipped with.
+ * WordPress & Web Development leads, two thirds wide, with a capture of a site
+ * Dave designed and built in WordPress. The rest sit beside it as a plain list;
+ * SEO, the most specific line, comes first and is set largest.
  */
-const serviceImages = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/services/*.{png,jpg,jpeg,webp,avif}',
-  { eager: true },
-);
+import { Image } from 'astro:assets';
+import { services } from '../../data/services';
+import { getProject } from '../../data/projects';
+import Section from '../ui/Section.astro';
 
-const imageByName = new Map(
-  Object.entries(serviceImages).map(([path, module]) => [
-    path.split('/').pop()!.replace(/\.[^.]+$/, ''),
-    module.default,
-  ]),
-);
+const [lead, ...rest] = services;
+const seoIndex = rest.findIndex((service) => service.title.startsWith('SEO'));
+const others = seoIndex > 0 ? [rest[seoIndex], ...rest.filter((_, i) => i !== seoIndex)] : rest;
+
+/** Designed and built in WordPress with Elementor — see its case study. */
+const example = getProject('totalhomeinteriors');
 ---
 
 <Section
   id="services"
-  eyebrow="02 — Expertise"
   title="The build and the system around it."
   subtitle="Development, search, and automation handled as one practice, so the site, its visibility, and its lead follow-up are built to work together."
 >
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      services.map((service, index) => {
-        const image = service.image ? imageByName.get(service.image) : undefined;
+  <div class="services-layout">
+    <article class="service-lead">
+      {
+        example?.screens && (
+          <a href={`/projects/${example.slug}/`} class="service-lead-shot" aria-label={`${example.title} — view case study`}>
+            <Image
+              src={example.screens.desktop}
+              alt={`Homepage of the ${example.title} website`}
+              widths={[480, 720, 960]}
+              quality={60}
+              sizes="(max-width: 1024px) calc(100vw - 2.5rem), 55vw"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+          </a>
+        )
+      }
+      <div class="service-lead-body">
+        <h3>{lead.title}</h3>
+        <p>{lead.description}</p>
+        {example && <p class="service-lead-note">Pictured: {example.title}, designed and built in WordPress with Elementor.</p>}
+      </div>
+    </article>
 
-        return (
-          <li
-            class="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] transition-all duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[var(--shadow-card-hover)]"
-            data-reveal
-            data-reveal-scale
-            style={`--reveal-delay: ${index * 70}ms`}
-          >
-            {image && (
-              <div class="aspect-[16/10] overflow-hidden bg-[var(--surface-sunken)]">
-                <Image
-                  src={image}
-                  alt=""
-                  widths={[400, 800]}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-                />
-              </div>
-            )}
-
-            <div class="p-7">
-              {/* Without artwork the icon badge carries the card, as before. */}
-              {!image && (
-                <span
-                  class="mb-5 inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3 text-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-110"
-                  aria-hidden="true"
-                >
-                  <Icon name={service.icon as IconName} size={22} />
-                </span>
-              )}
-
-              <h3 class="text-lg font-medium">{service.title}</h3>
-              <p class="mt-2.5 text-[var(--text-muted)]">{service.description}</p>
-            </div>
+    <ul class="service-list">
+      {
+        others.map((service, index) => (
+          <li class:list={[index === 0 && 'is-first']}>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
           </li>
-        );
-      })
-    }
-  </ul>
+        ))
+      }
+    </ul>
+  </div>
 </Section>

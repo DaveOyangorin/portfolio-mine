@@ -30,8 +30,8 @@ const clients = projects.filter((project) => !project.slug.startsWith('estatedoc
     <h2 id="proof-heading" class="sr-only">Teams and clients</h2>
 
     <div class="proof-grid">
-      <div data-reveal>
-        <p class="proof-label font-mono">Teams I've worked in</p>
+      <div>
+        <p class="proof-label">Teams I've worked in</p>
         <ul class="proof-teams">
           {
             teams.map((team) => (
@@ -44,8 +44,8 @@ const clients = projects.filter((project) => !project.slug.startsWith('estatedoc
         </ul>
       </div>
 
-      <div data-reveal style="--reveal-delay: 80ms">
-        <p class="proof-label font-mono">Client work, {projects.length} projects</p>
+      <div>
+        <p class="proof-label">Client work, {projects.length} projects</p>
         <ul class="proof-clients">
           {
             clients.map((project) => (
@@ -62,7 +62,7 @@ const clients = projects.filter((project) => !project.slug.startsWith('estatedoc
       testimonials.length > 0 && (
         <ul class="proof-quotes">
           {testimonials.map((item) => (
-            <li data-reveal>
+            <li>
               <figure>
                 <blockquote>
                   <p>“{item.quote}”</p>

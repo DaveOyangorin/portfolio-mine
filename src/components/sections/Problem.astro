@@ -1,0 +1,72 @@
+---
+/**
+ * One real problem from the work, set side by side with what shipped.
+ *
+ * Built only from the Hidden Roots case study in data/caseStudies.ts. The
+ * "first attempt" column renders only once `caseStudy.firstAttempt` holds
+ * Dave's own account; until then the problem and the shipped build stand
+ * side by side. Nothing here is inferred. See MISSING-CONTENT.md.
+ */
+import { Image } from 'astro:assets';
+import { getProject } from '../../data/projects';
+import Section from '../ui/Section.astro';
+
+const project = getProject('hidden-roots');
+const study = project?.caseStudy;
+const problem = study?.challenges?.[0];
+---
+
+{
+  project && study && problem && (
+    <Section
+      id="problem"
+      title="Three states, one site: getting each referral to the right team"
+      subtitle={study.objective ? `${project.title}: ${study.objective}` : project.title}
+      tone="sunken"
+    >
+      <div class:list={['problem-grid', study.firstAttempt && 'has-attempt']}>
+        <div class="problem-col">
+          <h3>The problem</h3>
+          <p>{problem}</p>
+        </div>
+
+        {study.firstAttempt && (
+          <div class="problem-col">
+            <h3>What didn't work</h3>
+            <p>{study.firstAttempt}</p>
+          </div>
+        )}
+
+        <div class="problem-col is-shipped">
+          <h3>What shipped</h3>
+          <ul>
+            {study.contributions?.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="problem-more">
+            <a href={`/projects/${project.slug}/`} class="text-link">
+              {project.title} — view case study
+            </a>
+          </p>
+        </div>
+
+        {project.screens?.mobile && (
+          <figure class="problem-shot">
+            <Image
+              src={project.screens.mobile}
+              alt={`The ${project.title} website on a phone`}
+              widths={[260, 390, 520]}
+              quality={65}
+              sizes="(max-width: 640px) 60vw, 15rem"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-top"
+            />
+            <figcaption>Live site, captured {project.screens.captured}</figcaption>
+          </figure>
+        )}
+      </div>
+    </Section>
+  )
+}

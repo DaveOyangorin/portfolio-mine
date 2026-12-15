@@ -1,32 +1,91 @@
 ---
-/** Homepage highlight grid: one strong project per capability, each with a case study. */
+/**
+ * Homepage project index: one line per project (kind, name, what Dave did).
+ *
+ * On wide screens the capture of the line under the pointer or keyboard focus
+ * shows beside the list (pure CSS, :has). With nothing hovered, the preview
+ * steps through the projects on its own (the script below moves `is-active`);
+ * without JS the first one stays. On a phone every line carries its own capture.
+ */
+import { Image } from 'astro:assets';
 import { featuredProjects, projects } from '../../data/projects';
 import Section from '../ui/Section.astro';
-import ProjectCard from '../ui/ProjectCard.astro';
-import Button from '../ui/Button.astro';
+import ProjectPlaceholder from '../ui/ProjectPlaceholder.astro';
 import Icon from '../icons/Icon.astro';
 ---
 
 <Section
   id="work"
-  eyebrow="01 — Work"
-  title="Selected projects"
+  title="Six client builds, and what my part was in each"
   subtitle="Client websites, SEO, CRM automation, and funnels. Each case study states what I personally built or run."
 >
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <ol class="work-index" data-work-index>
     {
       featuredProjects.map((project, index) => (
-        <div class="flex" data-reveal data-reveal-scale style={`--reveal-delay: ${(index % 3) * 90}ms`}>
-          <ProjectCard project={project} />
-        </div>
+        <li class:list={['work-item', index === 0 && 'is-active']}>
+          <a href={`/projects/${project.slug}/`} class="work-link">
+            <span class="work-kind">{project.caseStudy?.projectType ?? project.category}</span>
+            <span class="work-name">{project.title}</span>
+            {project.caseStudy?.role && <span class="work-role">{project.caseStudy.role}</span>}
+            <span class="work-cta">
+              View case study
+              <Icon name="arrow-right" size={16} />
+            </span>
+          </a>
+
+          <div class="work-shot">
+            {project.screens ? (
+              <Image
+                src={project.screens.desktop}
+                alt={`Homepage of the ${project.title} website`}
+                widths={[400, 640, 960]}
+                quality={60}
+                sizes="(max-width: 1024px) calc(100vw - 2.5rem), 40vw"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <ProjectPlaceholder title={project.title} />
+            )}
+          </div>
+        </li>
       ))
     }
-  </div>
+  </ol>
 
-  <div class="mt-12 flex justify-center" data-reveal>
-    <Button href="/projects/" variant="secondary" size="lg">
+  <p class="work-all">
+    <a href="/projects/" class="text-link">
       View all {projects.length} projects
-      <Icon name="arrow-right" size={18} />
-    </Button>
-  </div>
+    </a>
+  </p>
 </Section>
+
+<script>
+  /** Steps the preview through the projects while nothing is hovered or focused. */
+  const INTERVAL = 3500;
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-work-index]')) {
+    const items = [...list.querySelectorAll<HTMLElement>('.work-item')];
+    if (items.length < 2) continue;
+
+    let active = Math.max(0, items.findIndex((item) => item.classList.contains('is-active')));
+
+    const show = (next: number) => {
+      items[active].classList.remove('is-active');
+      active = next;
+      items[active].classList.add('is-active');
+    };
+
+    // Carry on from the project the visitor last looked at.
+    items.forEach((item, index) => {
+      item.addEventListener('pointerenter', () => show(index));
+      item.addEventListener('focusin', () => show(index));
+    });
+
+    setInterval(() => {
+      if (document.hidden || list.matches(':hover, :focus-within')) return;
+      show((active + 1) % items.length);
+    }, INTERVAL);
+  }
+</script>

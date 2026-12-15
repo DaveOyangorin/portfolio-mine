@@ -47,6 +47,12 @@ export interface CaseStudy {
   contributions?: string[];
   /** Actual delivery stages, in order. */
   process?: string[];
+  /**
+   * The version that was tried first and did not work, in Dave's words.
+   * Shown beside what shipped in the homepage "worked problem" section; that
+   * column stays hidden until this is set. Never fill it from inference.
+   */
+  firstAttempt?: string;
   /** Verified outcomes only. Leave unset rather than estimate. */
   results?: string[];
   /** Collaborators to credit. */
@@ -74,6 +80,8 @@ export interface ExperienceEntry {
   endDate: string | null;
   /** Short duration label, e.g. "14 months". */
   duration: string;
+  /** The one highlight given the most room on the homepage, shown before the list. */
+  keyHighlight?: string;
   highlights: string[];
 }
 

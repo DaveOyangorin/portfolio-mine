@@ -6,10 +6,12 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'D3 Digital Marketing',
     role: 'Web Developer / AI Automation / Digital Marketing / Social Media Manager',
-    period: 'Jul 2025 to Present',
+    period: 'Jul 2025 – Present',
     startDate: '2025-07-01',
-    endDate: 'Present',
+    endDate: null,
     duration: 'Present',
+    keyHighlight:
+      'Set up GA4 and Google Tag Manager for tracking, conversion monitoring, and campaign analysis.',
     highlights: [
       'Built WordPress websites using Elementor, Divi, Beaver Builder, and WP Bakery across desktop, tablet, and mobile devices.',
       'Implemented technical SEO audits, on-page optimization, and structured data implementation to improve search visibility.',
@@ -17,11 +19,10 @@ export const experience: ExperienceEntry[] = [
       'Created and optimized landing pages for lead generation with focus on user experience and conversion performance.',
       'Managed Google Ads campaigns with conversion tracking, ad copy optimization, and performance analysis.',
       'Built and managed GoHighLevel funnels, pipelines, workflows, email automation, and CRM systems.',
-      'Implemented CRM workflows and automation to streamline lead nurturing and client communication.',
+      'Implemented GoHighLevel CRM workflows and automation for lead nurturing and client communication.',
       'Managed social media content across multiple platforms with strategic post scheduling and engagement optimization.',
       'Optimized YouTube videos using SEO best practices including metadata optimization and content structuring.',
       'Created short-form video content and promotional material for social media campaigns.',
-      'Set up GA4 and Google Tag Manager for tracking, conversion monitoring, and campaign analysis.',
       'Utilized AI-assisted workflows and automation to improve efficiency across marketing and development tasks.',
       'Communicated directly with clients to understand website, automation, and digital marketing requirements.',
     ],

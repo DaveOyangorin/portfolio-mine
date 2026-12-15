@@ -174,6 +174,23 @@ that do not apply in [`src/data/skills.ts`](src/data/skills.ts).
 
 ---
 
+## 14. Dec 2026 redesign gaps — **ask Dave**
+
+Nothing below was guessed. Each gap is hidden or left out until the fact arrives.
+
+- **Worked problem, the version that failed.** The homepage section "Three states,
+  one site" (Hidden Roots) shows the documented problem beside what shipped. Add
+  Dave's own account of what was tried first as `caseStudy.firstAttempt` in
+  [`src/data/caseStudies.ts`](src/data/caseStudies.ts); a third column appears.
+  A screenshot of that early version would sit well beside it.
+- **Results for the two best projects** (Estate Doc Prep, Hidden Roots): what
+  changed after launch, and a number or a person who can confirm it.
+- **Year per project.** The homepage index shows kind, name, and role; no project
+  has a documented year yet (only D3 has a period).
+- **What kind of work comes next**, if it differs from `profile.openTo`.
+- **Pictures:** real screens from the process (a sketch, early version, or diagram).
+  The unposed photo arrived and is in the About section (`src/assets/about-photo.jpg`).
+
 ## Fixed along the way
 
 - **Meta keywords were wrong on the live site.** They targeted "Website Development in

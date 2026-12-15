@@ -1,6 +1,7 @@
 /** Identity, hero copy, and about copy — sourced from the live portfolio. */
 
 import avatar from '../assets/avatar.jpg';
+import aboutPhoto from '../assets/about-photo.jpg';
 import type { Stat } from './types';
 
 export const profile = {
@@ -49,6 +50,10 @@ export const profile = {
 
   avatar,
   avatarAlt: 'Portrait of Dave Oyangorin',
+
+  /** Unposed photo for the About section, supplied by Dave (Dec 2026). */
+  aboutPhoto,
+  aboutPhotoAlt: 'Dave Oyangorin in a cap and green T-shirt, sitting against a wall',
 
   /** CTA label used on the hero button; see MISSING-CONTENT.md for the file. */
   resumeLabel: 'Download CV',

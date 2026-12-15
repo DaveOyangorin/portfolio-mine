@@ -14,7 +14,7 @@ const github = socials.find((social) => social.label === 'GitHub');
   <div class="container-page">
     <div
       class="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-6 py-16 text-center sm:px-12 sm:py-20"
-      data-reveal
+     
     >
       <!-- Decorative accent wash. -->
       <div
@@ -24,10 +24,6 @@ const github = socials.find((social) => social.label === 'GitHub');
       </div>
 
       <div class="relative mx-auto max-w-2xl">
-        <p class="mb-3 font-mono text-sm text-[var(--accent)] uppercase">
-          06 — Contact
-        </p>
-
         <h2 class="text-3xl font-medium sm:text-4xl">
           {contact.ctaHeading}
           <span class="text-gradient">{contact.ctaSubheading}</span>
@@ -87,12 +83,10 @@ const github = socials.find((social) => social.label === 'GitHub');
 
         <!--
           Calendly inline embed — book a 30 minute slot without leaving the page.
-          The reveal is on this wrapper, never the iframe: animating the iframe
-          itself would force it to re-composite and can restart its load.
         -->
         <div
           class="mt-10 overflow-hidden rounded-2xl border border-[var(--border-subtle)]"
-          data-reveal
+         
         >
           <iframe
             src="https://calendly.com/dave-oyangorin18/30min?hide_gdpr_banner=1"

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Proof from '../components/sections/Proof.astro';
 import FeaturedProjects from '../components/sections/FeaturedProjects.astro';
+import Problem from '../components/sections/Problem.astro';
 import Services from '../components/sections/Services.astro';
 import Experience from '../components/sections/Experience.astro';
 import About from '../components/sections/About.astro';
@@ -10,14 +11,15 @@ import Skills from '../components/sections/Skills.astro';
 import Contact from '../components/sections/Contact.astro';
 ---
 
-<!-- Order follows a recruiter's scan: who, proof, work, range, history, person, tools, contact. -->
+<!-- Order follows a recruiter's scan: who, proof, person, work, how I think, range, history, tools, contact. -->
 <Layout type="profile">
   <Hero />
   <Proof />
+  <About />
   <FeaturedProjects />
+  <Problem />
   <Services />
   <Experience />
-  <About />
   <Skills />
   <Contact />
 </Layout>

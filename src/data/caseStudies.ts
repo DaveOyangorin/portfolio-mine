@@ -103,7 +103,7 @@ export const caseStudies: Record<string, CaseStudyEntry> = {
     caseStudy: {
       projectType: 'Agency website',
       role: 'Web developer (in-house at D3 Digital Marketing)',
-      period: 'Jul 2025 – Aug 2026',
+      period: 'Jul 2025 – Present',
       contributions: [
         'Built the conversion-focused website for the WAVES Growth Operating System.',
       ],

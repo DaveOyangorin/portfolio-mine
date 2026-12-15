@@ -23,15 +23,15 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 active:translate-y-0';
+  'btn inline-flex min-h-11 items-center justify-center gap-2 rounded-xl font-medium';
 
 const variants = {
   primary:
-    'bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[var(--shadow-card)] hover:shadow-[0_0_40px_-6px_var(--color-accent-500)]',
+    'bg-[var(--accent)] text-[var(--accent-contrast)]',
   secondary:
-    'border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+    'border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-strong)]',
   ghost:
-    'text-[var(--text-body)] hover:bg-[var(--surface-raised)] hover:text-[var(--accent)]',
+    'text-[var(--text-body)] hover:bg-[var(--surface-raised)]',
 } as const;
 
 const sizes = {

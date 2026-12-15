@@ -1,65 +1,47 @@
 ---
-/** Vertical timeline of roles. */
+/**
+ * Work history as a single reading column, starting at the fourth column of
+ * the grid. The fact each entry rests on — its dates — sits small in the left
+ * margin. An entry's `keyHighlight` gets the most room.
+ */
 import { experience } from '../../data/experience';
 import Section from '../ui/Section.astro';
 ---
 
 <Section
   id="experience"
-  eyebrow="03 — Experience"
   title="Where I've worked"
   subtitle="Four roles, from front-end and WordPress development to running SEO, CRM automation, and Google Ads for an agency and its clients."
   tone="sunken"
 >
-  <ol class="relative space-y-8 sm:space-y-10">
-    {/* Continuous timeline rail, hidden from assistive tech. */}
-    <span
-      aria-hidden="true"
-      class="absolute left-[7px] top-2 bottom-2 hidden w-px bg-[var(--border-subtle)] sm:block"
-    ></span>
-
+  <ol class="exp-list">
     {
-      experience.map((entry, index) => (
-        <li
-          class="relative sm:pl-12"
-          data-reveal
-          data-reveal-from={index % 2 === 0 ? 'left' : 'right'}
-          style={`--reveal-delay: ${index * 90}ms`}
-        >
-          {/* Timeline node */}
-          <span
-            aria-hidden="true"
-            class="absolute left-0 top-7 hidden h-[15px] w-[15px] rounded-full border-2 border-[var(--accent)] bg-[var(--surface-sunken)] sm:block"
-          />
+      experience.map((entry) => {
+        const [start, end] = entry.period.split(' – ');
+        return (
+          <li class="exp-entry">
+            <p class="exp-margin">
+              <time datetime={entry.startDate}>{start}</time>
+              {' – '}
+              {entry.endDate ? <time datetime={entry.endDate}>{end}</time> : 'Present'}
+              {entry.duration !== 'Present' && <span class="exp-duration">{entry.duration}</span>}
+            </p>
 
-          <article class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-6 transition-all duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-[var(--shadow-card-hover)] sm:p-7">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-              <h3 class="text-xl font-medium">{entry.company}</h3>
-              <p class="font-mono text-sm text-[var(--accent)]">
-                <time datetime={entry.startDate}>{entry.period.split(' – ')[0]}</time>
-                {' – '}
-                {entry.endDate ? (
-                  <time datetime={entry.endDate}>{entry.period.split(' – ')[1]}</time>
-                ) : (
-                  'Present'
-                )}
-              </p>
+            <div class="exp-body">
+              <h3>{entry.company}</h3>
+              <p class="exp-role">{entry.role}</p>
+
+              {entry.keyHighlight && <p class="exp-key">{entry.keyHighlight}</p>}
+
+              <ul class="exp-highlights">
+                {entry.highlights.map((highlight) => (
+                  <li>{highlight}</li>
+                ))}
+              </ul>
             </div>
-
-            <p class="mt-1.5 text-[var(--text-body)]">{entry.role}</p>
-            <p class="mt-1 text-sm text-[var(--text-muted)]">{entry.duration}</p>
-
-            <ul class="mt-4 space-y-2">
-              {entry.highlights.map((highlight) => (
-                <li class="flex gap-3 text-[var(--text-muted)]">
-                  <span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </li>
-      ))
+          </li>
+        );
+      })
     }
   </ol>
 </Section>

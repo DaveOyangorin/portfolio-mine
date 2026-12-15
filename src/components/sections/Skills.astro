@@ -1,7 +1,8 @@
 ---
 /**
- * Skills grouped by category. Static on purpose: every tool is visible without
- * interaction, and nothing is scored with an invented proficiency level.
+ * Skills as a plain table: category on the left, tools as running text on the
+ * right. Every tool is visible without interaction, and nothing is scored with
+ * an invented proficiency level.
  */
 import { skillGroups } from '../../data/skills';
 import Section from '../ui/Section.astro';
@@ -9,30 +10,24 @@ import Section from '../ui/Section.astro';
 
 <Section
   id="skills"
-  eyebrow="05 — Skills"
   title="Tools I work with"
   subtitle="From the front end and the CMS to search, tracking, CRM automation, and the AI tools that speed it all up."
-  tone="sunken"
 >
-  <ul class="skill-grid">
+  <div class="skill-table">
     {
-      skillGroups.map((group, index) => (
-        <li
-          class="skill-group"
-          data-reveal
-          style={`--reveal-delay: ${(index % 3) * 70}ms`}
-        >
-          <h3 id={`skill-${group.id}`}>{group.name}</h3>
-          <p class="mt-1.5 text-sm text-[var(--text-muted)]">{group.description}</p>
-          <ul class="mt-5 flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <li class="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-sunken)] px-3 py-1 font-mono text-xs text-[var(--text-body)]">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </li>
+      skillGroups.map((group) => (
+        <div class="skill-row">
+          <div class="skill-label">
+            <h3 id={`skill-${group.id}`}>{group.name}</h3>
+            <p>{group.description}</p>
+          </div>
+            <ul class="skill-items">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+        </div>
       ))
     }
-  </ul>
+  </div>
 </Section>

@@ -16,12 +16,12 @@ export const profile = {
   heroHeadline:
     'I manage Google Ads campaigns for AFCN and D3DM, refine ad copy, and track conversions.',
   heroStatement:
-    'I build high-performing websites, optimize search visibility, and develop automation solutions that help businesses work smarter. My expertise combines front-end development, WordPress, technical SEO, CRM integrations, and workflow automation.',
+    'My digital marketing work connects paid search, SEO, and CRM automation. I build landing pages, measure which campaigns bring in leads, and automate follow-up in GoHighLevel.',
 
   about: [
-    "I'm a Web Developer, SEO Specialist, and Automation Specialist with experience building and optimizing business websites, marketing systems, and custom digital solutions.",
-    'I started in front-end and WordPress development, working with HTML, CSS, JavaScript, Vue.js, and Bootstrap, and with builders such as Elementor, Divi, Beaver Builder, and WPBakery. As I worked closer to the businesses behind those sites, the job grew to include SEO, analytics, Google Ads, and CRM platforms such as GoHighLevel.',
-    'My approach combines clean development, user-focused design, search engine optimization, and practical automation to deliver websites and systems that support real business goals.',
+    'I specialize in digital marketing, with a focus on Google Ads, SEO, and lead generation. I research what potential customers search for and write ads that speak to those needs.',
+    'My background in front-end development helps me carry the message from each ad through to the landing page. I use WordPress to build those pages and handle technical SEO.',
+    'I track conversions with Google Analytics and Google Tag Manager to see which campaigns generate inquiries. From there, I set up automated follow-up in GoHighLevel.',
   ],
 
   /** How the work gets done. Each point is backed by the experience timeline. */

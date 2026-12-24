@@ -14,7 +14,7 @@ export const profile = {
   location: 'Negros Oriental, Philippines',
 
   heroHeadline:
-    'Websites that look sharp, load fast, and earn their place in search results.',
+    'I manage Google Ads campaigns for AFCN and D3DM, refine ad copy, and track conversions.',
   heroStatement:
     'I build high-performing websites, optimize search visibility, and develop automation solutions that help businesses work smarter. My expertise combines front-end development, WordPress, technical SEO, CRM integrations, and workflow automation.',
 

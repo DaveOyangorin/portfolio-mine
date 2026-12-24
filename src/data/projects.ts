@@ -24,12 +24,12 @@ export const projects: Project[] = [
     slug: 'd3digital-marketing',
     title: 'D3 Digital Marketing',
     description:
-      'Built a clean, conversion-focused website for the WAVES Growth Operating System.',
+      'I manage Google Ads campaigns for D3DM and built the website for its WAVES Growth Operating System.',
     tags: [
+      'Google Ads',
       'WordPress',
       'SEO',
       'GoHighLevel',
-      'Google Ads',
       'Marketing Automation',
       'Content Marketing',
     ],
@@ -112,14 +112,14 @@ export const projects: Project[] = [
     slug: 'advancefootnurse',
     title: 'Advancefootnurse',
     description:
-      'I manage and maintain this website using the Thinkific platform. My role includes ongoing site updates, technical SEO, and on-page SEO optimization. Additionally, I handle social media scheduling and posting via Publer to maintain consistent brand presence across platforms.',
+      'I manage Google Ads campaigns for Advanced Foot Care Nurse and Wellness Centre (AFCN). I also maintain the Thinkific site, handle technical and on-page SEO, and schedule social media posts through Publer.',
     tags: [
+      'Google Ads',
       'WordPress',
       'CSS',
       'SEO',
       'Social Media Management',
       'Digital Marketing',
-      'Google Ads',
     ],
     liveUrl: 'https://www.advancedfootnurse.com/',
     image: advancefootnurseImg,

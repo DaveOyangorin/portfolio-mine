@@ -102,9 +102,10 @@ export const caseStudies: Record<string, CaseStudyEntry> = {
     screens: { desktop: d3Desktop, mobile: d3Mobile, captured: CAPTURED },
     caseStudy: {
       projectType: 'Agency website',
-      role: 'Web developer (in-house at D3 Digital Marketing)',
+      role: 'Web development and Google Ads campaign management',
       period: 'Jul 2025 – Present',
       contributions: [
+        'Manage Google Ads campaigns for D3 Digital Marketing (D3DM).',
         'Built the conversion-focused website for the WAVES Growth Operating System.',
       ],
       related: ['bestkeptsecret-visibility'],

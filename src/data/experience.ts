@@ -11,13 +11,13 @@ export const experience: ExperienceEntry[] = [
     endDate: null,
     duration: 'Present',
     keyHighlight:
-      'Set up GA4 and Google Tag Manager for tracking, conversion monitoring, and campaign analysis.',
+      'I manage Google Ads campaigns for D3DM and AFCN, track conversions, and refine ad copy based on performance.',
     highlights: [
       'Built WordPress websites using Elementor, Divi, Beaver Builder, and WP Bakery across desktop, tablet, and mobile devices.',
       'Implemented technical SEO audits, on-page optimization, and structured data implementation to improve search visibility.',
       'Conducted keyword research and implemented SEO improvements to increase organic traffic.',
       'Created and optimized landing pages for lead generation with focus on user experience and conversion performance.',
-      'Managed Google Ads campaigns with conversion tracking, ad copy optimization, and performance analysis.',
+      'Set up GA4 and Google Tag Manager to track conversions and analyze campaign performance.',
       'Built and managed GoHighLevel funnels, pipelines, workflows, email automation, and CRM systems.',
       'Implemented GoHighLevel CRM workflows and automation for lead nurturing and client communication.',
       'Managed social media content across multiple platforms with strategic post scheduling and engagement optimization.',

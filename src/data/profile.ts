@@ -13,8 +13,6 @@ export const profile = {
   heroRoles: ['Digital Marketing Specialist', 'Web Developer', 'SEO Specialist', 'Automation Specialist'],
   location: 'Negros Oriental, Philippines',
 
-  heroHeadline:
-    'I manage Google Ads campaigns for AFCN and D3DM, refine ad copy, and track conversions.',
   heroStatement:
     'My digital marketing work connects paid search, SEO, and CRM automation. I build landing pages, measure which campaigns bring in leads, and automate follow-up in GoHighLevel.',
 

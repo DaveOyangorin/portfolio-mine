@@ -14,7 +14,7 @@ export const profile = {
   location: 'Negros Oriental, Philippines',
 
   heroStatement:
-    'My digital marketing work connects paid search, SEO, and CRM automation. I build landing pages, measure which campaigns bring in leads, and automate follow-up in GoHighLevel. I also manage social media posts for D3 Digital Marketing.',
+    'My digital marketing work connects paid search, SEO, and CRM automation. I build landing pages, measure which campaigns bring in leads, and automate follow-up in GoHighLevel. I also manage social media posts.',
 
   about: [
     'I specialize in digital marketing, with a focus on Google Ads, SEO, and lead generation. I research what potential customers search for and write ads that speak to those needs.',
